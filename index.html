@@ -186,6 +186,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 0 8px}
    <a class="pill" style="justify-content:center;min-height:48px" href="#help">긴급 연락처</a>
    <a class="pill" style="justify-content:center;min-height:48px" href="#places">장소 안내</a>
    <a class="pill" style="justify-content:center;min-height:48px" href="#visits">방문 노트 쓰기</a>
+   <a class="pill" style="justify-content:center;min-height:48px;grid-column:1/-1" href="#help" data-info="1">입국 방법 · 숙소 주변 · 상황별 대처</a>
   </div>
   <div class="tip" style="margin-top:14px"><b>1월 런던:</b> 낮 최고 8℃ 안팎, 잦은 비와 바람. 해는 오후 4시 20~30분이면 져요. 야외 사진은 점심 무렵까지 찍어 두세요.</div>
  </section>
@@ -244,6 +245,11 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 0 8px}
   <h2>긴급 연락</h2>
   <div class="card" id="callBox"></div>
   <p class="note">대사관 번호는 대사관 누리집과 공개 안내(2026.12.21 확인) 기준이에요. 근무시간 밖의 사건·사고는 대사관 긴급 번호나 영사콜센터(24시간)로 연락하세요.</p>
+ </section>
+ <section id="infoSec">
+  <h2>알아 두면 좋은 정보</h2>
+  <p class="note">제목을 누르면 펼쳐져요. 사전 연수 발표 자료(2026. 12. 29.)를 정리했어요.</p>
+  <div id="infoBox"></div>
  </section>
  <section>
   <h2>환율 계산기</h2>
@@ -676,11 +682,12 @@ function renderPack(){
 
 /* ---------- 도움말 ---------- */
 const CALLS=[
- ['999','경찰·구급·소방','생명이 위험한 응급 상황','999'],
+ ['999','경찰·구급·소방','생명이 위험한 응급 상황 · 112도 같은 번호','999'],
  ['101','비긴급 경찰','분실·도난 신고','101'],
  ['111','NHS 의료 상담','24시간 무료 · 아플 때 먼저','111'],
  ['+44 20 7227 5500','주영국 대한민국 대사관','60 Buckingham Gate, London SW1E 6AJ · 영사 업무 평일 09:00~12:00, 14:00~16:00','+442072275500'],
  ['+44 78 7650 6895','대사관 근무시간 외 긴급전화','사건·사고 등 긴급 상황만','+447876506895'],
+ ['+44 371 942 9111','숙소 Holiday Inn Regent\'s Park','24시간 리셉션','+443719429111'],
  ['+82 2 3210 0404','외교부 영사콜센터 (서울)','24시간 · 해외 사건·사고 접수','+82232100404']
 ];
 const PHR={
@@ -701,7 +708,19 @@ const TIPS=[
  ['화장실','공공 화장실이 드물어요. 박물관·카페·역사 화장실을 쓰세요.'],
  ['소지품','번화가와 지하철에서 소매치기를 조심하세요. 가방은 앞으로, 휴대폰은 손에 꼭.']
 ];
+/* 발표 자료 정리. 줄이 배열이면 [글, 주소] 링크 */
+const INFO=[
+ ['출국 날 순서 (1/17)',['07:40 인천공항 T2 3층 출발층 A구역 집결, 명찰·책자 받기','08:10 짐 부치기, 보안 검색, 출국심사','10:40 KE907 출발','기내 액체류는 100ml 이하 용기로 1L 투명 지퍼백에 담아요.','보조배터리는 기내로만, 칼·가위는 부치는 짐에 넣어요.','대한항공 이어폰을 챙겨 두면 가이드 투어 수신기에 쓸 수 있어요.']],
+ ['히드로 T4 전자입국(eGate)',['한국 전자여권과 ETA 승인이 있으면 쓸 수 있어요.','eGates 표지판을 따라 줄을 서요.','여권 사진면을 아래로 해서 스캐너에 올려요.','카메라를 정면으로 봐요.','통과 표시가 나오고 문이 열리면 여권을 챙겨 지나가요.','인식이 안 되면 직원이 있는 심사대로 가면 돼요. 호텔 주소와 일정표를 보여 주세요.','짐을 찾은 뒤 현지 가이드를 만나 전용차량으로 이동해요.']],
+ ['비행기에서 자는 시간 (시차 적응)',['출발~5시간: 깨어 있기. 커피는 이때까지만','5~11시간: 약 6시간 푹 자기. 안대·귀마개·목베개 준비','11시간~착륙: 깨어서 몸 움직이기','도착한 날은 낮잠 없이 현지 22~23시에 자요.','돌아올 때는 이륙 뒤 기내식을 먹고 바로 6~7시간 자요.']],
+ ['학교 방문 예절',['리셉션에서 방문객 등록을 하고 방문증을 달아요.','학생 사진·영상 촬영은 금지예요. 교실·복도도 허가를 받은 뒤에만 찍어요.','학생과 단둘이 있지 않고, 연락처나 SNS를 묻지 않아요.','급여, 낡은 시설, 개인 신상은 묻지 않아요.','등산복·반바지·슬리퍼는 피해요.','화재 경보가 울리면 교직원을 따라 대피하고 인솔자에게 인원을 확인받아요.']],
+ ['Bett 무료 티켓 등록과 준비물',['각자 등록해야 해요. ‘Educators — FREE’를 고르세요. 일반 티켓은 유료예요.',['등록 페이지 열기 (한국어)','https://uk.bettshow.com/ko/visitor-registration'],'이름은 여권 영문 그대로, 휴대폰은 +82 10-… 로 써요.','확인 메일이 가는 업무용 이메일을 정확히 써요. 안 오면 스팸함도 보세요.','1/4(월) 전에 등록해야 Connect @ Bett, TableTalks, Tech User Labs에 참여할 수 있어요.','배지는 행사 약 1주일 전 메일로 와요. 출력해 가져가세요.','당일 준비물: 배지나 확인서, 여권, 휴대폰, 편한 신발','부스에서 배지를 스캔하면 이름·소속·이메일이 업체에 전달될 수 있어요.',['등록 내용 고치기','https://uk.bettshow.com/attendee-registration']]],
+ ['숙소 근처 약국 · 응급실 · 마트',['약국 Boots: 120-122 Tottenham Ct Rd, 걸어서 약 7분. 월~금 09~19시, 토 10~18시, 일 11~17시',['약국 지도','Boots 120-122 Tottenham Court Road London W1T 5AP'],'응급실 University College Hospital: 235 Euston Rd, 걸어서 약 10분. 24시간',['응급실 지도','University College Hospital 235 Euston Road London NW1 2BU'],'마트 Sainsbury\'s Local: 202 Great Portland St, 걸어서 약 1분. 여는 시간은 요일마다 달라요.',['마트 지도','Sainsbury\'s Local 202 Great Portland Street London W1W 5QQ'],'마트 Tesco Express: 101 New Cavendish St, 걸어서 약 6분','먹는 약은 한국에서 챙겨 오는 게 편해요. 처방약은 영문 처방전이 있으면 좋아요.']],
+ ['문제가 생겼을 때',['무슨 일이든 인솔자에게 먼저 알려요.','여권 분실: 가까운 경찰서에서 분실증명서를 받아 대사관에 내요. 여권용 사진 2장과 여권번호가 필요해요.','짐 분실: 수하물표(Claim Tag)를 항공사에 보여 주고 분실신고서를 써요.','카드·현금 분실: 카드사와 경찰에 바로 신고해요. 급하면 신속해외송금지원제도를 쓸 수 있어요.','호텔 화재: 엘리베이터 대신 계단으로 나가요. 못 나가면 젖은 수건으로 문틈을 막고 위치를 알려요.','교통사고: 경찰에 신고하고 대사관에 통역 등 도움을 요청해요.']],
+ ['함께 지키는 약속',['숙소와 연수단을 벗어나는 단독 행동은 금지예요. 친척·지인을 만나는 것도 포함돼요.','가이드 투어는 정시에 출발해요. 5분 전에 모여요.','에스컬레이터는 오른쪽에 서고, 줄을 꼭 서요.','오징어·김치처럼 냄새가 강한 음식은 버스·기내·호텔에서 피해요.','버스 앞 두 줄은 인솔자와 가이드 자리예요.','길에서 다가오는 지나친 친절은 정중히 거절해요. 여권·카드·현금은 나눠 보관해요.']]
+];
 function renderHelp(){
+ $('infoBox').innerHTML=INFO.map(([t,l])=>`<details class="card visit"><summary><h3 style="margin:0">${esc(t)}</h3></summary><ul style="margin-top:10px">${l.map(x=>Array.isArray(x)?`<li><a href="${esc(x[1].startsWith('https:')?x[1]:gmap(x[1]))}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`:`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
  $('callBox').innerHTML=`<div class="call"><div><b style="font-size:17px">여행 담당자</b><small>연락처는 단체 대화방 안내를 확인하세요.</small></div></div>`+CALLS.map(c=>`<div class="call"><div><b>${c[0]}</b><small><strong>${esc(c[1])}</strong> · ${esc(c[2])}</small></div><a class="btn red" href="tel:${c[3]}" style="text-decoration:none;flex:none">전화</a></div>`).join('')+
   `<div class="call"><div><b style="font-size:17px">숙소</b><small><strong>Holiday Inn London – Regent's Park</strong> · Carburton St, London W1W 5EE</small></div><a class="btn" href="${gmap(P.hotel.q)}" target="_blank" rel="noopener" style="text-decoration:none;flex:none">지도</a></div>`;
  $('phrChips').innerHTML=Object.keys(PHR).map(k=>`<button data-ph="${k}" aria-pressed="${k===phrSel}">${k}</button>`).join('');
@@ -741,8 +760,9 @@ document.addEventListener('click',e=>{
  if(b.dataset.d){selDay=b.dataset.d;renderPlan()}
  if(b.dataset.pf){plFilter=b.dataset.pf;renderPlaces()}
  if(b.dataset.place){if(location.hash==='#places'){e.preventDefault();openPlace(b.dataset.place)}else pendingPlace=b.dataset.place}
- if(b.dataset.ph){phrSel=b.dataset.ph;store.set('phr',phrSel);renderHelp()}
+ if(b.dataset.ph){phrSel=b.dataset.ph;store.set('phr',phrSel);const op=[...document.querySelectorAll('#infoBox details')].map(d=>d.open);renderHelp();document.querySelectorAll('#infoBox details').forEach((d,i)=>d.open=op[i])}
  if(b.dataset.say){try{const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(err){toast('이 기기에서는 소리 듣기가 안 돼요')}}
+ if(b.dataset.info)setTimeout(()=>$('infoSec').scrollIntoView({block:'start'}),60);
  if(b.dataset.open){setTimeout(()=>{const el=$('vn-'+b.dataset.open);if(el){el.open=true;el.scrollIntoView({block:'start'})}},60)}
  if(b.dataset.del){custom=custom.filter(c=>c!==b.dataset.del);store.set('custom',custom);e.preventDefault();renderPack()}
  if(b.id==='addBtn'){const v=$('addTxt').value.trim();if(v&&!custom.includes(v)){custom.push(v);store.set('custom',custom);$('addTxt').value='';renderPack();toast('추가했어요')}}
