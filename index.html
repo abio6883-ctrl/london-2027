@@ -250,6 +250,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 0 8px}
   <h2>알아 두면 좋은 정보</h2>
   <p class="note">제목을 누르면 펼쳐져요. 사전 연수 발표 자료(2026. 12. 29.)를 정리했어요.</p>
   <div id="infoBox"></div>
+  <details class="card visit" id="jetBox"><summary><h3 style="margin:0">시차 적응 꿀팁 (가는 편·오는 편)</h3></summary><div id="jetIn"></div></details>
  </section>
  <section>
   <h2>환율 계산기</h2>
@@ -529,11 +530,23 @@ function itemHTML(day,it,i,state,num){
   ${p&&pid!=='hotel'?`<div class="links"><a class="pill" href="#places" data-place="${pid}">장소 안내</a><a class="pill blue" href="${gmap(p.q)}" target="_blank" rel="noopener">지도</a>${VISIT_AT[k]?`<a class="pill red" href="#visits" data-open="${VISIT_AT[k]}">방문 노트</a>`:''}</div>`:''}
   </div></div></li>`;
 }
+/* 시차 적응 카드: 1일차(가는 편)와 6일차(오는 편) 일정 아래에 표시 */
+const JET={
+ 1:{t:'시차 적응 꿀팁 · 가는 비행기',s:'KE907 14시간 50분. 언제 자고 언제 깰지만 지키면 첫날이 편해요.',bar:[[5,'깨어 있기','#e0a11b','#15161a'],[6,'푹 자기','#0b2fa8','#fff'],[3.83,'깨어 있기','#e0a11b','#15161a']],
+  p:[['0~5시간 · 깨어 있기','한국 10:40~15:40 · 런던 01:40~06:40',['첫 기내식은 점심처럼 천천히 먹어요.','영화, 책, 가벼운 스트레칭으로 버텨요.','커피는 이때까지만. 물은 자주 마셔요.','창을 열고 조명을 밝게 해요.']],
+   ['5~11시간 · 약 6시간 푹 자기','한국 15:40~21:40 · 런던 06:40~12:40',['안대·귀마개·목베개를 미리 꺼내 둬요.','잠들기 4~6시간 전부터 커피와 술은 피해요.','알람은 런던 12:40(한국 21:40)에 맞춰요.']],
+   ['11시간~착륙 · 깨서 버티기','한국 21:40~ · 런던 12:40~16:30',['두 번째 기내식 뒤 세수와 양치로 잠을 깨요.','창을 열고 영화보다 몸을 움직여요.']],
+   ['도착한 날','런던 16:30 도착',['낮잠은 자지 않고 밝은 곳에서 버텨요.','현지 22~23시에 자요. 다음 날 07:30 조식에 맞추기 쉬워요.']],
+   ['기내에서 편하게','',['1시간마다 물 한 모금, 보습제·립밤·인공눈물','1~2시간마다 일어나 종아리와 발목 풀기','기내 슬리퍼, 압박 양말, 얇은 겉옷']]]},
+ 6:{t:'시차 적응 꿀팁 · 오는 비행기',s:'KE908 12시간 35분. 갈 때와 반대로, 타자마자 자요.',
+  p:[['이륙 뒤','런던 18:50 출발',['기내식을 먹고 바로 6~7시간 자요.']],['깨는 시간','런던 03:00 · 한국 12:00',['일어나서 도착할 때까지 깨어 있어요.']],['도착한 날','한국 16:25 도착',['그날 밤 22~23시에 자요.']]]}
+};
+const jetHTML=n=>{const j=JET[n];return `<div class="card" style="margin-top:4px"><h3>${esc(j.t)}</h3><p class="note" style="margin:0 0 10px">${esc(j.s)}</p>${j.bar?`<div style="display:flex;border-radius:10px;overflow:hidden;margin-bottom:12px" aria-hidden="true">${j.bar.map(([w,t,b,c])=>`<span style="flex:${w} 1 0;background:${b};color:${c};font-size:12px;font-weight:700;text-align:center;padding:8px 2px">${t}</span>`).join('')}</div>`:''}${j.p.map(([a,b,l])=>`<b style="display:block">${esc(a)}</b>${b?`<small style="color:var(--mute);font-size:13px">${esc(b)}</small>`:''}<ul style="margin:2px 0 10px;padding-left:20px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div>`};
 function dayHTML(day,state){
  const {num}=stops(day);
  return `<div class="dayhead"><h3>${day.n}일차 · ${day.label}</h3><span class="where">${day.where}</span></div>
  ${dayMap(day)}<div class="tip">${esc(day.tip)}</div>
- <ol class="tl">${day.items.map((it,i)=>itemHTML(day,it,i,state,num)).join('')}</ol>`;
+ <ol class="tl">${day.items.map((it,i)=>itemHTML(day,it,i,state,num)).join('')}</ol>${JET[day.n]?jetHTML(day.n):''}`;
 }
 function nowIndex(day,hm){const s=parts('Asia/Seoul',new Date()),kr=ymd(s)+' '+s.hour+':'+s.minute;let idx=-1;day.items.forEach((it,i)=>{if(it[0].endsWith('~'))return;if(it[3]?day.d+' '+it[0]<=kr:it[0]<=hm)idx=i});return idx}
 
@@ -712,7 +725,6 @@ const TIPS=[
 const INFO=[
  ['출국 날 순서 (1/17)',['07:40 인천공항 T2 3층 출발층 A구역 집결, 명찰·책자 받기','08:10 짐 부치기, 보안 검색, 출국심사','10:40 KE907 출발','기내 액체류는 100ml 이하 용기로 1L 투명 지퍼백에 담아요.','보조배터리는 기내로만, 칼·가위는 부치는 짐에 넣어요.','대한항공 이어폰을 챙겨 두면 가이드 투어 수신기에 쓸 수 있어요.']],
  ['히드로 T4 전자입국(eGate)',['한국 전자여권과 ETA 승인이 있으면 쓸 수 있어요.','eGates 표지판을 따라 줄을 서요.','여권 사진면을 아래로 해서 스캐너에 올려요.','카메라를 정면으로 봐요.','통과 표시가 나오고 문이 열리면 여권을 챙겨 지나가요.','인식이 안 되면 직원이 있는 심사대로 가면 돼요. 호텔 주소와 일정표를 보여 주세요.','짐을 찾은 뒤 현지 가이드를 만나 전용차량으로 이동해요.']],
- ['비행기에서 자는 시간 (시차 적응)',['출발~5시간: 깨어 있기. 커피는 이때까지만','5~11시간: 약 6시간 푹 자기. 안대·귀마개·목베개 준비','11시간~착륙: 깨어서 몸 움직이기','도착한 날은 낮잠 없이 현지 22~23시에 자요.','돌아올 때는 이륙 뒤 기내식을 먹고 바로 6~7시간 자요.']],
  ['학교 방문 예절',['리셉션에서 방문객 등록을 하고 방문증을 달아요.','학생 사진·영상 촬영은 금지예요. 교실·복도도 허가를 받은 뒤에만 찍어요.','학생과 단둘이 있지 않고, 연락처나 SNS를 묻지 않아요.','급여, 낡은 시설, 개인 신상은 묻지 않아요.','등산복·반바지·슬리퍼는 피해요.','화재 경보가 울리면 교직원을 따라 대피하고 인솔자에게 인원을 확인받아요.']],
  ['Bett 무료 티켓 등록과 준비물',['각자 등록해야 해요. ‘Educators — FREE’를 고르세요. 일반 티켓은 유료예요.',['등록 페이지 열기 (한국어)','https://uk.bettshow.com/ko/visitor-registration'],'이름은 여권 영문 그대로, 휴대폰은 +82 10-… 로 써요.','확인 메일이 가는 업무용 이메일을 정확히 써요. 안 오면 스팸함도 보세요.','1/4(월) 전에 등록해야 Connect @ Bett, TableTalks, Tech User Labs에 참여할 수 있어요.','배지는 행사 약 1주일 전 메일로 와요. 출력해 가져가세요.','당일 준비물: 배지나 확인서, 여권, 휴대폰, 편한 신발','부스에서 배지를 스캔하면 이름·소속·이메일이 업체에 전달될 수 있어요.',['등록 내용 고치기','https://uk.bettshow.com/attendee-registration']]],
  ['숙소 근처 약국 · 응급실 · 마트',['약국 Boots: 120-122 Tottenham Ct Rd, 걸어서 약 7분. 월~금 09~19시, 토 10~18시, 일 11~17시',['약국 지도','Boots 120-122 Tottenham Court Road London W1T 5AP'],'응급실 University College Hospital: 235 Euston Rd, 걸어서 약 10분. 24시간',['응급실 지도','University College Hospital 235 Euston Road London NW1 2BU'],'마트 Sainsbury\'s Local: 202 Great Portland St, 걸어서 약 1분. 여는 시간은 요일마다 달라요.',['마트 지도','Sainsbury\'s Local 202 Great Portland Street London W1W 5QQ'],'마트 Tesco Express: 101 New Cavendish St, 걸어서 약 6분','먹는 약은 한국에서 챙겨 오는 게 편해요. 처방약은 영문 처방전이 있으면 좋아요.']],
@@ -720,6 +732,7 @@ const INFO=[
  ['함께 지키는 약속',['숙소와 연수단을 벗어나는 단독 행동은 금지예요. 친척·지인을 만나는 것도 포함돼요.','가이드 투어는 정시에 출발해요. 5분 전에 모여요.','에스컬레이터는 오른쪽에 서고, 줄을 꼭 서요.','오징어·김치처럼 냄새가 강한 음식은 버스·기내·호텔에서 피해요.','버스 앞 두 줄은 인솔자와 가이드 자리예요.','길에서 다가오는 지나친 친절은 정중히 거절해요. 여권·카드·현금은 나눠 보관해요.']]
 ];
 function renderHelp(){
+ $('jetIn').innerHTML=(jetHTML(1)+jetHTML(6)).replace(/class="card" style="margin-top:4px"/g,'style="margin-top:12px"');
  $('infoBox').innerHTML=INFO.map(([t,l])=>`<details class="card visit"><summary><h3 style="margin:0">${esc(t)}</h3></summary><ul style="margin-top:10px">${l.map(x=>Array.isArray(x)?`<li><a href="${esc(x[1].startsWith('https:')?x[1]:gmap(x[1]))}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`:`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
  $('callBox').innerHTML=`<div class="call"><div><b style="font-size:17px">여행 담당자</b><small>연락처는 단체 대화방 안내를 확인하세요.</small></div></div>`+CALLS.map(c=>`<div class="call"><div><b>${c[0]}</b><small><strong>${esc(c[1])}</strong> · ${esc(c[2])}</small></div><a class="btn red" href="tel:${c[3]}" style="text-decoration:none;flex:none">전화</a></div>`).join('')+
   `<div class="call"><div><b style="font-size:17px">숙소</b><small><strong>Holiday Inn London – Regent's Park</strong> · Carburton St, London W1W 5EE</small></div><a class="btn" href="${gmap(P.hotel.q)}" target="_blank" rel="noopener" style="text-decoration:none;flex:none">지도</a></div>`;
