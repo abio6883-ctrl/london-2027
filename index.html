@@ -81,7 +81,7 @@ ol.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margi
 .tl li.done::before{background:var(--ok);border-color:var(--ok)}
 .item{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:10px 12px}
 .tl li.now .item{background:var(--bluebg);outline:2px solid var(--blue)}
-.item .t{font-weight:700;font-variant-numeric:tabular-nums;width:50px;flex:none;padding-top:1px}
+.item .t{white-space:nowrap;letter-spacing:-.3px;font-weight:700;font-variant-numeric:tabular-nums;width:50px;flex:none;padding-top:1px}
 .item .t small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .item .body{flex:1}
 .item .what{font-weight:500;display:flex;gap:6px;align-items:flex-start}
@@ -154,6 +154,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 0 8px}
  <div class="wrap">
   <div class="brand"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>AI·디지털 교육혁신 유공 교원 글로벌 역량 강화 연수 2단</span></div>
   <h1>런던 · 옥스퍼드 연수</h1>
+  <p style="margin:0 0 8px"><span style="display:inline-block;background:#c8102e;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px">개선판 · 2026. 12. 29.</span></p>
   <p class="sub">2027. 1. 17(일) ~ 1. 23(토) · 7일<br>숙소 Holiday Inn London – Regent's Park</p>
   <div class="clocks">
    <div class="clock"><small>런던</small><b id="cLon">--:--</b><span id="dLon"></span>
@@ -266,7 +267,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 0 8px}
  </section>
 </div>
 
-<footer>공무국외출장계획서(영국 2단) 일정 기준 · 지도는 실제 좌표로 그린 약도 · Made by jk-Lee</footer>
+<footer>사전 연수 발표 자료(2026. 12. 29.) 일정 기준 · 최종 일정은 배부된 자료집 확인 · 지도는 실제 좌표로 그린 약도 · Made by jk-Lee</footer>
 </main>
 
 <nav class="tabs" aria-label="주요 메뉴">
@@ -319,59 +320,53 @@ lobster:svg(sky('#14344f','#24557d')+`<ellipse cx="110" cy="108" rx="78" ry="36"
 /* kind: sight 관광지 / visit 방문 / food 식당 / move 이동·숙소 */
 const P={
  hotel:{name:'Holiday Inn London – Regent\'s Park',ko:'숙소 · 홀리데이 인 리젠트 파크',kind:'move',ll:[51.5225,-0.1437],art:'hotel',q:'Holiday Inn London Regent\'s Park Carburton Street',
-  feat:['카버턴 스트리트(Carburton St, W1W 5EE)에 있는 호텔이에요.','그레이트 포틀랜드 스트리트·워런 스트리트·리젠트 파크 역이 걸어서 몇 분이라 이동이 편해요.','북쪽으로 리젠트 파크, 남쪽으로 옥스퍼드 스트리트 쇼핑가가 가까워요.'],tip:'저녁 자유 시간에 리젠트 파크 산책이나 옥스퍼드 서커스 구경을 하기 좋아요.'},
- lhr:{name:'Heathrow Airport',ko:'런던 히드로 공항',kind:'move',ll:[51.4700,-0.4543],art:'plane',q:'Heathrow Airport',
-  feat:['영국에서 가장 붐비는 국제공항으로, 런던 중심에서 서쪽으로 약 24km 떨어져 있어요.','엘리자베스선·피커딜리선·히드로 익스프레스로 시내와 연결돼요.'],tip:'입국 심사 줄이 길 수 있어요. ETA와 숙소 주소를 바로 보여 줄 수 있게 준비하세요.'},
+  feat:['카버턴 스트리트(Carburton St, W1W 5EE)에 있는 호텔이에요.','그레이트 포틀랜드 스트리트·워런 스트리트·리젠트 파크 역이 걸어서 몇 분이라 이동이 편해요.','북쪽으로 리젠트 파크, 남쪽으로 옥스퍼드 스트리트 쇼핑가가 가까워요.'],tip:'체크인 15:00, 체크아웃 12:00, 조식 06:30~10:00(Open Lobby). 연수단을 벗어나는 단독 행동은 금지예요.'},
+ lhr:{name:'Heathrow Airport Terminal 4',ko:'런던 히드로 공항 T4',kind:'move',ll:[51.4700,-0.4543],art:'plane',q:'Heathrow Airport Terminal 4',
+  feat:['영국에서 가장 붐비는 국제공항으로, 런던 중심에서 서쪽으로 약 24km 떨어져 있어요.','엘리자베스선·피커딜리선·히드로 익스프레스로 시내와 연결돼요.'],tip:'한국 전자여권과 ETA 승인이 있으면 전자입국(eGate)을 쓸 수 있어요. ETA 승인 메일과 숙소 주소를 바로 보여 줄 수 있게 준비하세요.'},
  bigben:{name:'Big Ben · Houses of Parliament',ko:'빅벤 · 국회의사당',kind:'sight',ll:[51.5007,-0.1246],art:'bigben',q:'Big Ben London',
   feat:['‘빅벤’은 원래 시계탑 안의 큰 종 이름이고, 탑의 정식 이름은 엘리자베스 타워(약 96m)예요.','1859년 완성된 웨스트민스터 궁(국회의사당)의 시계탑으로, 영국 의회 민주주의의 상징이에요.','템스강 건너 웨스트민스터 다리에서 보면 탑과 의사당이 한 화면에 들어와요.'],tip:'다리 위 사진은 소매치기를 조심하세요. 정시마다 울리는 종소리도 들어 보세요.'},
  eye:{name:'London Eye',ko:'런던아이',kind:'sight',ll:[51.5033,-0.1196],art:'eye',q:'London Eye',
-  feat:['2000년에 문을 연 높이 135m 대관람차예요.','유리 캡슐 32개가 천천히 돌아 한 바퀴에 약 30분 걸려요.','템스강 남쪽 강변(사우스뱅크)에 있어 빅벤과 함께 런던의 대표 야경을 만들어요.'],tip:'1월 17일 오후 4시면 해가 지기 시작해요. 강변 야경 사진을 찍기 좋은 시간이에요.'},
+  feat:['2000년에 문을 연 높이 135m 대관람차예요.','유리 캡슐 32개가 천천히 돌아 한 바퀴에 약 30분 걸려요.','템스강 남쪽 강변(사우스뱅크)에 있어 빅벤과 함께 런던의 대표 야경을 만들어요.'],tip:'1월 18일은 16:25쯤 해가 져요. 17시에 가면 이미 어두워 야경으로 봐요. 강바람이 차니 따뜻하게 입으세요.'},
  cheam:{name:'Cheam Common Junior Academy',ko:'치엄 커먼 주니어 아카데미',kind:'visit',ll:[51.3830,-0.2420],art:'school',q:'Cheam Common Junior Academy Worcester Park',approx:1,
-  feat:['런던 남서부 서튼(Sutton) 구 우스터 파크에 있는 초등학교예요.','‘주니어’는 영국에서 3~6학년(7~11세)만 다니는 초등 과정을 뜻해요.','‘아카데미’는 지역 교육청 대신 학교 법인(트러스트)이 운영하는 공립학교 형태예요.'],tip:'학교 방문이라 단정한 복장과 명함을 챙기세요. 사진은 꼭 허락을 받고 찍어요.'},
- goodnotes:{name:'Goodnotes',ko:'굿노트 (디지털 필기 앱 기업)',kind:'visit',ll:[51.5137,-0.0867],art:'tower',q:'Goodnotes London',approx:1,
-  feat:['아이패드 필기 앱 ‘굿노트’를 만든 기업으로, 런던에도 사무소가 있어요.','학생·교사가 많이 쓰는 앱이라, 손글씨 필기와 AI 기능을 교육에 어떻게 녹이는지 볼 수 있어요.'],tip:'방문 장소의 정확한 주소는 인솔 일정표로 확인하세요. 지도 위치는 회사 등록 주소 기준 대략 위치예요.'},
+  feat:['런던 남서부 서튼(Sutton) 구 우스터 파크에 있는 초등학교예요.','‘주니어’는 영국에서 3~6학년(7~11세)만 다니는 초등 과정을 뜻해요.','LEO Academy Trust 소속이고, 크롬북과 아이패드를 함께 쓰는 수업을 볼 수 있어요.','주소: Kingsmead Avenue, Worcester Park KT4 8UT'],tip:'학교 방문이라 단정한 복장과 명함을 챙기세요. 학생 사진·영상 촬영은 금지이고, 교실·복도도 허가를 받은 뒤에만 찍을 수 있어요.'},
+ pw:{name:'Peareswood Primary School',ko:'피어스우드 초등학교',kind:'visit',ll:[51.4740,0.1660],art:'school',q:'Peareswood Primary School Erith DA8 3PR',approx:1,
+  feat:['런던 동남쪽 끝 벡슬리(Bexley) 구 이리스(Erith)에 있는 초등학교예요(만 4~11세).','애플 우수학교(Apple Distinguished School, 2024~2027)로, 학생이 개인 아이패드로 수업해요.','Woodland Academy Trust 소속이에요.','주소: Peareswood Road, Erith DA8 3PR'],tip:'방문객 등록 뒤 방문증을 달고 안내에 따라 이동해요. 학생 사진·영상 촬영은 금지예요.'},
+ goodnotes:{name:'Goodnotes',ko:'굿노트 (디지털 필기 앱 기업)',kind:'visit',ll:[51.5143,-0.0872],art:'tower',q:'1 Bartholomew Lane London EC2N 2AX',
+  feat:['아이패드 필기 앱 ‘굿노트’를 만든 기업으로, 런던에도 사무소가 있어요.','학생·교사가 많이 쓰는 앱이라, 손글씨 필기와 AI 기능을 교육에 어떻게 녹이는지 볼 수 있어요.'],tip:'주소: 1 Bartholomew Lane, London EC2N 2AX. Good Future Foundation 담당자도 함께 만나요. 영어로 진행돼요.'},
  ng:{name:'The National Gallery',ko:'내셔널 갤러리',kind:'sight',ll:[51.5089,-0.1283],art:'gallery',q:'National Gallery London',
   feat:['1824년에 세워진 영국 국립 미술관으로, 트라팔가 광장 북쪽에 있어요.','13세기부터 20세기 초까지 유럽 회화 2,000여 점을 무료로 볼 수 있어요.','반 고흐 ‘해바라기’, 터너 ‘전함 테메레르’, 얀 반 에이크 ‘아르놀피니 부부의 초상’이 유명해요.'],tip:'과학 수업과 연결하면 빛·색·원근법을 그림에서 찾아보는 활동으로 쓸 수 있어요. 광장의 넬슨 기념탑도 함께 보세요.'},
- s21:{name:'School 21',ko:'스쿨 21',kind:'visit',ll:[51.5404,0.0004],art:'school',q:'School 21 Stratford London',
-  feat:['2012년 런던 동쪽 스트랫퍼드(2012 올림픽 지역)에 문을 연 4~18세 공립학교예요.','말하기(oracy) 교육으로 유명하고, 이 학교에서 시작된 말하기 교육 단체 ‘Voice 21’이 영국 전역에 퍼졌어요.','학생 발표·토론과 실제 문제를 다루는 프로젝트 수업이 많아요.'],tip:'질문 중심 수업과 바로 연결되는 학교예요. 토론 규칙과 말하기 평가 기준을 눈여겨보세요.'},
- ucl:{name:'UCL Institute of Education',ko:'UCL 교육대학원 (IOE)',kind:'visit',ll:[51.5226,-0.1288],art:'ucl',q:'UCL Institute of Education 20 Bedford Way',
-  feat:['유니버시티 칼리지 런던(UCL)의 교육학 대학원으로, QS 세계대학순위 교육학 분야 1위를 여러 해 지켜 왔어요.','블룸스버리의 20 Bedford Way 건물은 건축가 데니스 래스던이 설계한 계단 모양 콘크리트(브루털리즘) 건물이에요.','대영박물관과 걸어서 5분 거리예요.'],tip:'Martin Oliver 교수의 AI 교육 특강이 열려요. 질문은 방문노트 탭에 미리 정리해 뒀어요.'},
  excel:{name:'ExCeL London · Bett UK 2027',ko:'엑셀 런던 · 베트 쇼',kind:'visit',ll:[51.5081,0.0295],art:'excel',q:'ExCeL London',
   feat:['로열 빅토리아 도크 옆 대형 전시장이에요. 전시장 길이가 길어 서쪽·동쪽 입구가 따로 있어요.','Bett은 매년 1월 열리는 세계 최대 규모의 교육기술(에듀테크) 박람회 중 하나로, 2027년은 1월 20~22일이에요.','AI 수업·평가 도구, 학교 관리 시스템, 코딩·로봇 교구 기업이 한자리에 모여요.'],tip:'엘리자베스선 커스텀하우스 역에서 내리면 서쪽 입구가 바로 앞이에요. 하루 종일 걸으니 편한 신발 필수.'},
  oxu:{name:'University of Oxford · Asian and Middle Eastern Studies',ko:'옥스퍼드 대학교 (조지은 교수 특강)',kind:'visit',ll:[51.7560,-1.2615],art:'oxford',q:'Faculty of Asian and Middle Eastern Studies Oxford',approx:1,
-  feat:['영어권에서 가장 오래된 대학으로, 11세기 말부터 강의가 열린 기록이 있어요.','30여 개 칼리지가 도시 곳곳에 흩어져 있는 ‘대학 도시’예요.','지도교수와 학생 한두 명이 마주 앉아 토론하는 튜토리얼 수업으로 유명해요.'],tip:'특강 장소는 아시아·중동학부 근처(대략 위치)예요. 런던보다 바람이 차니 목도리를 챙기세요.'},
- ori:{name:'Oxford Robotics Institute',ko:'옥스퍼드 로보틱스 연구소',kind:'visit',ll:[51.7615,-1.2610],art:'oxford',q:'Oxford Robotics Institute',approx:1,
-  feat:['옥스퍼드 대학교 공학과의 로봇 연구소로, 자율주행·현장 로봇 연구로 알려져 있어요.','박사과정 연구자와 직접 이야기 나누는 간담회 자리예요.'],tip:'중학생에게 로봇·AI를 소개하는 활동 아이디어를 물어보면 수업에 바로 쓸 수 있어요.'},
+  feat:['영어권에서 가장 오래된 대학으로, 11세기 말부터 강의가 열린 기록이 있어요.','30여 개 칼리지가 도시 곳곳에 흩어져 있는 ‘대학 도시’예요.','지도교수와 학생 한두 명이 마주 앉아 토론하는 튜토리얼 수업으로 유명해요.'],tip:'특강 강의장은 1월에 확정해 안내돼요. 지도는 아시아·중동학부(1 Pusey Lane, OX1 2LE) 기준이에요. 런던보다 바람이 차니 목도리를 챙기세요.'},
+ oh:{name:'School of Anthropology & Museum Ethnography, Oxford',ko:'옥스퍼드 탐방 · 오치민 연구원 간담회',kind:'visit',ll:[51.7615,-1.2605],art:'oxford',q:'School of Anthropology and Museum Ethnography 51 Banbury Road Oxford',approx:1,
+  feat:['오치민 연구원은 옥스퍼드 대학교 인류학·박물관민족학대학원 소속이에요.','주제는 ‘AI 바둑 교육 현장으로 바라보는 학교 교육의 미래’예요.','캠퍼스를 둘러보고 현지 유학생활과 연구 경험도 들어요.'],tip:'간담회 장소는 따로 안내되지 않았어요. 지도는 소속 대학원(51 Banbury Road) 기준 대략 위치예요.'},
  cc:{name:'Christ Church, Oxford',ko:'크라이스트처치 칼리지',kind:'sight',ll:[51.7500,-1.2560],art:'christchurch',q:'Christ Church Oxford',
   feat:['1546년 헨리 8세가 세운 칼리지로, 칼리지 안에 옥스퍼드 대성당이 함께 있어요.','정문 위 ‘톰 타워’는 세인트폴 대성당을 설계한 크리스토퍼 렌의 작품이에요.','그레이트 홀은 영화 ‘해리 포터’ 호그와트 연회장의 본보기가 됐어요.','‘이상한 나라의 앨리스’를 쓴 루이스 캐럴이 이곳 교수였어요.'],tip:'행사가 있으면 홀이나 일부 공간 관람이 막힐 수 있어요.'},
  bm:{name:'The British Museum',ko:'대영박물관',kind:'sight',ll:[51.5194,-0.1270],art:'museum',q:'British Museum',
-  feat:['1753년 세워진 세계 최초의 국립 공공박물관으로, 약 800만 점을 소장하고 있어요.','로제타석, 파르테논 조각, 이집트 미라가 대표 전시물이에요.','가운데 ‘그레이트 코트’는 유리 지붕으로 덮인 유럽 최대 규모의 실내 광장이에요.','상설전은 무료예요(특별전은 유료).'],tip:'로제타석은 고대 문자를 해독하는 ‘단서 찾기’ 이야기라 탐구 수업 도입으로 쓰기 좋아요. 기념품은 이날 오전에 사 두세요.'},
+  feat:['1753년 세워진 세계 최초의 국립 공공박물관으로, 약 800만 점을 소장하고 있어요.','로제타석, 파르테논 조각, 이집트 미라가 대표 전시물이에요.','가운데 ‘그레이트 코트’는 유리 지붕으로 덮인 유럽 최대 규모의 실내 광장이에요.','상설전은 무료예요(특별전은 유료).'],tip:'로제타석은 고대 문자를 해독하는 ‘단서 찾기’ 이야기라 탐구 수업 도입으로 쓰기 좋아요. 15:00 투어라 끝나면 문 닫을 시간이 가까워요. 기념품은 틈날 때 먼저 사 두세요.'},
  albany:{name:'The Albany',ko:'디 알바니 (펍)',kind:'food',ll:[51.5236,-0.1440],art:'pub',q:'The Albany 240 Great Portland Street London',
-  feat:['1866~1870년 무렵 지어진 빅토리아 시대 펍으로, 그레이트 포틀랜드 스트리트 역 바로 맞은편이에요.','2023년에 새로 단장했지만 옛 실내 분위기를 그대로 살렸어요.','숙소에서 걸어서 몇 분 거리예요.'],foods:['영국식 펍 요리','에일(영국 맥주)','피시 앤 칩스 같은 펍 메뉴'],tip:'펍은 보통 바에서 직접 주문하고 바로 계산해요. 구체 메뉴는 현장에서 확인하세요.'},
+  feat:['1866~1870년 무렵 지어진 빅토리아 시대 펍으로, 그레이트 포틀랜드 스트리트 역 바로 맞은편이에요.','2023년에 새로 단장했지만 옛 실내 분위기를 그대로 살렸어요.','숙소에서 걸어서 몇 분 거리예요.'],foods:['피시 앤 칩스','선데이 로스트','펍 버거'],tip:'펍은 보통 바에서 직접 주문하고 바로 계산해요. 5일차 저녁 식사가 확정된 곳이에요.'},
  jgg:{name:'Jin Go Gae',ko:'진고개 (뉴몰든)',kind:'food',ll:[51.4032,-0.2441],art:'kbbq',q:'Jin Go Gae New Malden',
-  feat:['런던 최대 한인타운인 뉴몰든의 한식당이에요(270-272 Burlington Rd).','진짜 숯불에 굽는 고기와 북적이는 분위기로 알려져 있어요.'],foods:['양념 소갈비','불고기','간장 양념 오징어','뚝배기 전골','반찬'],tip:'뉴몰든은 한국 마트와 빵집이 모여 있는 동네예요.'},
- pizza:{name:'PizzaExpress · 450 Strand',ko:'피자익스프레스 (스트랜드점)',kind:'food',ll:[51.5087,-0.1262],art:'pizza',q:'PizzaExpress 450 Strand London',
-  feat:['1965년 런던에서 시작한 영국 대표 피자 체인이에요.','이 지점은 트라팔가 광장과 채링크로스 역 사이에 있어 내셔널 갤러리에서 걸어서 바로예요.'],foods:['얇은 화덕 피자','마르게리타','아메리카나(페퍼로니)','도우볼(동그란 빵 + 마늘버터)'],tip:'영국식 이탈리안이라 한국인 입맛에도 무난해요.'},
- zizzi:{name:'Zizzi',ko:'지지 (이탈리안)',kind:'food',ll:[51.5432,-0.0070],art:'pasta',q:'Zizzi Westfield Stratford',approx:1,
-  feat:['영국 곳곳에 있는 이탈리안 레스토랑 체인이에요.','계획서에 지점 이름이 없어서, 지도는 School 21과 가까운 스트랫퍼드 웨스트필드점 기준(대략)이에요.'],foods:['파스타','화덕 피자','리소토'],tip:'지점은 현장에서 확인하세요.'},
+  feat:['런던 최대 한인타운인 뉴몰든의 한식당이에요(270-272 Burlington Rd).','진짜 숯불에 굽는 고기와 북적이는 분위기로 알려져 있어요.'],foods:['한식 정식','우거지 갈비탕','비빔밥'],tip:'뉴몰든은 한국 마트와 빵집이 모여 있는 동네예요.'},
+ zizzi:{name:'Zizzi · The Strand',ko:'지지 (스트랜드점)',kind:'food',ll:[51.5098,-0.1222],art:'pasta',q:'Zizzi The Strand London',approx:1,
+  feat:['영국 곳곳에 있는 이탈리안 레스토랑 체인이에요.','스트랜드 거리에 있는 지점으로, 옥스퍼드에서 돌아와 저녁을 먹는 곳이에요.'],foods:['파스타','피자','칼초네'],tip:'3일차 저녁 식사가 확정된 곳이에요.'},
  jumak:{name:'Jumak39',ko:'주막39',kind:'food',ll:[51.5098,-0.1318],art:'kbbq',q:'Jumak39 Panton Street London',
-  feat:['레스터 스퀘어·차이나타운 근처 판턴 스트리트(39 Panton St)의 한식당이에요.','한국식 고기구이와 전골이 중심이고 스시 같은 일식도 있어요.','손님이 많아 북적이고, 고기 냄새가 옷에 밸 수 있어요.'],foods:['삼겹살·우설 구이','육개장','순댓국','족발','치즈 닭갈비','떡볶이'],tip:'저녁 뒤 피커딜리 서커스·레스터 스퀘어 야경이 가까워요.'},
+  feat:['레스터 스퀘어·차이나타운 근처 판턴 스트리트(39 Panton St)의 한식당이에요.','한국식 고기구이와 전골이 중심이고 스시 같은 일식도 있어요.','손님이 많아 북적이고, 고기 냄새가 옷에 밸 수 있어요.'],foods:['부대찌개','제육볶음','반찬'],tip:'점심 뒤 15:00에 대영박물관 투어가 이어져요.'},
  yiban:{name:'Yi-Ban',ko:'이반 (광둥식 중식당)',kind:'food',ll:[51.5047,0.0556],art:'dimsum',q:'Yi-Ban Dockside Road London',
-  feat:['로열 도크 물가(1010 Dockside Rd)의 광둥식 레스토랑이에요.','런던 시티 공항 바로 건너편이라 창밖으로 비행기가 뜨고 내리는 모습이 보여요.','흰 식탁보와 회전판이 있는 큰 원탁 홀이에요.'],foods:['딤섬(가리비 하가우, 시우마이)','창펀(쌀피 말이)','바삭한 칠리 비프','바삭한 오리 요리'],tip:'원탁 회전판을 돌려 여러 요리를 나눠 먹는 방식이에요.'},
+  feat:['로열 도크 물가(1010 Dockside Rd)의 광둥식 레스토랑이에요.','런던 시티 공항 바로 건너편이라 창밖으로 비행기가 뜨고 내리는 모습이 보여요.','흰 식탁보와 회전판이 있는 큰 원탁 홀이에요.'],foods:['딤섬','우육면','마파두부','소고기볶음','칠리새우','모닝글로리'],tip:'메뉴는 아직 조율 중이에요. 원탁 회전판을 돌려 여러 요리를 나눠 먹는 방식이에요.'},
  pho:{name:'Pho · Westgate Oxford',ko:'포 (베트남 쌀국수)',kind:'food',ll:[51.7513,-1.2593],art:'pho',q:'Pho Westgate Oxford',
   feat:['옥스퍼드 웨스트게이트 쇼핑센터 꼭대기 층에 있는 베트남 음식 체인이에요.','건강한 베트남 요리를 내세우며, 음료로 허브티와 베트남 맥주도 있어요.'],foods:['쌀국수(포)','매콤한 샐러드','볶음 쌀국수','커리'],tip:'꼭대기 층 테라스에서 옥스퍼드 첨탑 풍경이 보여요.'},
- bnl:{name:'Burger & Lobster · Oxford Circus',ko:'버거 앤 랍스터 (옥스퍼드 서커스)',kind:'food',ll:[51.5170,-0.1410],art:'lobster',q:'Burger & Lobster Oxford Circus Little Portland Street',
-  feat:['메이페어의 팝업 식당으로 시작해 버거와 랍스터 두 가지에 집중하는 레스토랑이에요.','옥스퍼드 서커스점(6 Little Portland St)은 숙소에서 걸어갈 수 있을 만큼 가까워요.','나무 벽과 벽돌 인테리어, 살아 있는 랍스터 수조가 있어요.'],foods:['통 랍스터(찜·구이)','랍스터 롤','비프 버거','감자튀김·샐러드'],tip:'옥스퍼드에서 돌아와 먹는 저녁이에요. 랍스터는 손으로 먹는 일이 많아 물티슈가 있으면 좋아요.'},
  sdpic:{name:'Sports Direct · London Piccadilly',ko:'스포츠다이렉트 피커딜리점',kind:'shop',ll:[51.5093,-0.1339],art:'shop',q:'Sports Direct 24-36 Regent Street London SW1Y 4QF',tel:['0344 332 5602','+443443325602'],
   hours:[['월·화·토','09:00~22:00'],['수·목·금','09:30~22:00'],['일','12:00~18:00']],
-  feat:['영국 최대 스포츠용품 할인 체인으로, 축구 유니폼·축구화·트레이닝복을 많이 팔아요.','주소: 24-36 Regent Street, London SW1Y 4QF (피커딜리 서커스 바로 남쪽).','3일차 저녁 식당 주막39(판턴 스트리트)에서 걸어서 약 3분이에요.'],
-  best:'1/19(화) 저녁 주막39 식사 뒤 19:00쯤. 이날 22:00까지 열어요.',tip:'원하는 팀 유니폼이 이 매장에 있는지는 확인하지 못했어요. 전화로 미리 물어보거나 두 매장 중 가까운 곳부터 가 보세요. 0344 번호는 한국 휴대폰 로밍으로는 연결이 안 될 수 있어요.'},
+  feat:['영국 최대 스포츠용품 할인 체인으로, 축구 유니폼·축구화·트레이닝복을 많이 팔아요.','주소: 24-36 Regent Street, London SW1Y 4QF (피커딜리 서커스 바로 남쪽).','5일차 점심 식당 주막39(판턴 스트리트)에서 걸어서 약 3분이에요.'],
+  best:'1/21(목) 점심 주막39 식사 뒤 15:00 대영박물관 투어 전까지 틈이 날 때. 가기 전에 인솔자에게 꼭 확인하세요.',tip:'원하는 팀 유니폼이 이 매장에 있는지는 확인하지 못했어요. 전화로 미리 물어보거나 두 매장 중 가까운 곳부터 가 보세요. 0344 번호는 한국 휴대폰 로밍으로는 연결이 안 될 수 있어요.'},
  sdoxf:{name:'Sports Direct · Oxford Street',ko:'스포츠다이렉트 옥스퍼드 스트리트점',kind:'shop',ll:[51.5157,-0.1365],art:'shop',q:'Sports Direct 150-154 Oxford Street London W1D 1ND',tel:['0344 332 5666','+443443325666'],
   hours:[['월','08:00~22:00'],['화~토','09:00~22:00'],['일','12:00~18:00']],
-  feat:['런던 최대 쇼핑 거리 옥스퍼드 스트리트에 있는 큰 매장이에요.','주소: 150/154 Oxford Street, London W1D 1ND (옥스퍼드 서커스와 토트넘 코트 로드 사이).','숙소에서 걸어서 15분 안팎, 5일차 저녁 식당(버거 앤 랍스터)에서도 걸어서 10분 남짓이에요.'],
-  best:'1/21(목) 저녁 버거 앤 랍스터 식사 뒤 19:00쯤, 또는 다른 날 저녁 19:00 이후. 평일은 22:00까지 열어요.',tip:'1/17(일)은 18:00에 닫아서 첫날은 어려워요. 유니폼 재고는 확인하지 못했어요.'},
+  feat:['런던 최대 쇼핑 거리 옥스퍼드 스트리트에 있는 큰 매장이에요.','주소: 150/154 Oxford Street, London W1D 1ND (옥스퍼드 서커스와 토트넘 코트 로드 사이).','숙소에서 걸어서 15분 안팎, 단독 행동은 금지라 인솔자 확인이 필요해요.'],
+  best:'1/21(목) 저녁 The Albany 식사 뒤 19:00쯤. 이날 22:00까지 열어요. 가기 전에 인솔자에게 꼭 확인하세요.',tip:'1/17(일)은 18:00에 닫아서 첫날은 어려워요. 유니폼 재고는 확인하지 못했어요.'},
  majang:{name:'Majang Dong',ko:'마장동 (소호 한식당)',kind:'food',ll:[51.5136,-0.1318],art:'kbab',q:'Majang Dong London Soho',approx:1,
-  feat:['대영박물관에서 걸어갈 수 있는 소호 지역의 한식당이에요.','이 식당의 메뉴 정보는 확인하지 못했어요. 이름은 서울의 정육 시장 ‘마장동’에서 따온 것으로 보여요.'],foods:['한식 (메뉴는 현장 확인)'],tip:'점심 뒤 바로 공항으로 이동하니 짐 챙기는 시간을 생각해 두세요.'}
+  feat:['런던 도심의 한식당이에요.','정확한 주소는 확인하지 못해 지도는 소호 근처 대략 위치예요.'],foods:['감자탕','한식 반찬'],tip:'점심 뒤 14:00에 바로 공항으로 출발해요. 짐은 아침에 차에 실어 둬요.'}
 };
 /* 원화 환산: 1파운드 = 약 1,707원 (XE 중간 환율, 2026년 12월 22일) */
 const RATE=1707,RATE_NOTE='1파운드 = 약 1,707원 (2026년 12월 22일, XE 중간 환율 기준)';
@@ -383,7 +378,7 @@ const BUY={
  ng:{where:'관내 숍: 포티코 숍(2층), 엠포리엄(0층 게티 입구 옆), 웰컴 숍(세인즈버리 윙 0층) 등 · 매일 10:00~18:00, 금요일 21:00까지',items:['반 고흐 ‘해바라기’ 가죽 지갑 £12','‘해바라기’ 미니 프린트','명화 엽서·프린트','반 에이크 그림 주제 문구·소품'],pick:'명화 엽서는 수업에서 빛·색 이야기 자료로도 쓸 수 있어요.',link:'https://nationalgallery.org.uk/visiting/shopping-at-the-gallery'},
  bm:{where:'박물관 안 공식 숍 (상품은 공식 온라인 숍에서 확인)',items:['로제타석 연필 £1.25 · 펜 £2.75','로제타석 가죽 열쇠고리 £4.99','로제타석 에코백 £14.99','로제타석 초콜릿 £7.99','로제타석 후디 £45','루이스 체스맨(중세 체스 말) 복제품·체스 세트'],pick:'로제타석 연필·열쇠고리는 가볍고 싸서 학생·동료 선물로 딱이에요.',link:'https://www.britishmuseumshoponline.org/inspired-by/rosetta-stone.html'},
  cc:{where:'크라이스트처치 메도의 방문자 센터 안 숍 · 월~토 09:30~17:00, 일 10:30~17:00',items:['크라이스트처치 500주년 기념품','크라이스트처치 판 모노폴리 (해리포터 촬영지, 앨리스의 문이 칸으로 나와요)','책 『Cows and Curates』'],pick:'모노폴리는 이곳에서만 파는 기념품이에요. 길 건너 ‘앨리스 숍’에서는 이상한 나라의 앨리스 기념품을 팔아요.',link:'https://www.chch.ox.ac.uk/shop-cafe'},
- oxu:{where:'대학 공식 굿즈는 옥스퍼드 기차역 근처 사이드 경영대학원(Saïd Business School) 숍에서 팔아요. 시내의 옛 ‘University of Oxford Shop’은 문을 닫았어요.',items:['옥스퍼드 대학 후디 £55','맨투맨 £50 · 티셔츠 £25','래드클리프 카메라·탄식의 다리 열쇠고리 £4','대학 로고 볼펜 £6'],pick:'열쇠고리·볼펜은 동료 선물로, 후디는 본인 기념품으로 좋아요. 역 근처라 런던 돌아가는 길에 들르기 쉬워요.',link:'https://shop.sbs.ox.ac.uk/collections/official-university-of-oxford-collection'}
+ oxu:{where:'대학 공식 굿즈는 옥스퍼드 기차역 근처 사이드 경영대학원(Saïd Business School) 숍에서 팔아요. 시내의 옛 ‘University of Oxford Shop’은 문을 닫았어요.',items:['옥스퍼드 대학 후디 £55','맨투맨 £50 · 티셔츠 £25','래드클리프 카메라·탄식의 다리 열쇠고리 £4','대학 로고 볼펜 £6'],pick:'열쇠고리·볼펜은 동료 선물로, 후디는 본인 기념품으로 좋아요. 기차역 쪽이라 시내 워킹 투어 동선에서 떨어져 있을 수 있어요.',link:'https://shop.sbs.ox.ac.uk/collections/official-university-of-oxford-collection'}
 };
 const MEDIA={
  bigben:[['런던 여행 브이로그 (빅벤·런던아이 포토스팟)','https://www.youtube.com/watch?v=kHZxWjW4Yf8']],
@@ -392,26 +387,25 @@ const MEDIA={
  bm:[['대영박물관 투어 가이드: 투어 소개(오디오가이드)','https://www.youtube.com/watch?v=PJEOp7oPGjs'],['대영박물관 관람 루트 이렇게 가세요','https://www.youtube.com/watch?v=Y-6VnBToHUQ']],
  cc:[['옥스포드 2편: 크라이스트 처치 (4K)','https://www.youtube.com/watch?v=oz4qIjdX1Uo'],['옥스포드·런던 브이로그: 해리포터 촬영지 크라이스트처치','https://www.youtube.com/watch?v=QuWb0oWn8hE']],
  oxu:[['영국에서 가장 오래된 대학도시 옥스퍼드 당일치기','https://www.youtube.com/watch?v=UFJqmH1AAvc'],['옥스퍼드 졸업생과 함께하는 캠퍼스 투어','https://www.youtube.com/watch?v=7hWgYYCx-8I']],
- excel:[['2024 BETT SHOW 에듀테크 미래교육박람회 관람기','https://www.youtube.com/watch?v=1DRVzyw8IKc']],
- s21:[['School 21 공식 유튜브 채널 (영어)','https://www.youtube.com/@school21_uk/videos'],['Voice 21: 말하기(oracy) 교육 소개 (영어)','https://www.youtube.com/watch?v=jhWfhpeyFUc']]
+ excel:[['2024 BETT SHOW 에듀테크 미래교육박람회 관람기','https://www.youtube.com/watch?v=1DRVzyw8IKc']]
 };
 const KIND={sight:'관광지',visit:'방문 기관',food:'식당',move:'이동·숙소',shop:'쇼핑'};
 
 /* ---------- 일정 ---------- */
 const DAYS=[
- {d:'2027-01-17',n:1,label:'1/17(일)',where:'인천 → 런던',start:'lhr',tip:'히드로에서 엘리자베스선이나 버스로 시내 이동. 해가 4시 반쯤 지니 빅벤·런던아이는 야경으로 봐요. 저녁 식당은 숙소 바로 근처예요.',items:[
-  ['09:40','인천국제공항 출국',null,'서울'],['15:35','런던 히드로 공항 도착·입국','lhr'],['16:00','빅벤 · 국회의사당','bigben'],['16:30','런던아이 · 템스강변','eye'],['18:00','석식 · The Albany','albany'],['19:00','호텔 체크인 및 휴식','hotel']]},
- {d:'2027-01-18',n:2,label:'1/18(월)',where:'런던 남서부 → 도심',start:'hotel',tip:'이동이 가장 긴 날이에요. 남서부 학교 → 뉴몰든 점심 → Goodnotes → 트라팔가 광장 순서라 차 안에서 쉬어 두세요. 학교 방문이라 단정한 복장을 챙기세요.',items:[
-  ['08:00','기상 및 조식','hotel'],['09:30','Cheam Common Junior Academy 학교 방문','cheam'],['12:00','중식 · Jingogae','jgg'],['13:30','Goodnotes 기관 방문','goodnotes'],['15:00','내셔널 갤러리 가이드 투어','ng'],['18:00','석식 · PizzaExpress (450 Strand)','pizza'],['19:00','호텔 도착 및 휴식','hotel']]},
- {d:'2027-01-19',n:3,label:'1/19(화)',where:'스트랫퍼드 → 블룸스버리',start:'hotel',extra:['sdpic'],tip:'오전 School 21은 동쪽 스트랫퍼드, 오후 UCL은 숙소 근처 블룸스버리예요. 점심 Zizzi는 지점이 계획서에 없어 현장에서 확인하세요.',items:[
-  ['08:00','기상 및 조식','hotel'],['09:30','School 21 학교 방문','s21'],['12:00','중식 · Zizzi','zizzi'],['14:00','UCL AI 교육 특강 (Martin Oliver 교수)','ucl'],['18:00','석식 · Jumak39','jumak'],['19:00','호텔 도착 및 휴식','hotel']]},
- {d:'2027-01-20',n:4,label:'1/20(수)',where:'Bett UK · ExCeL London',start:'hotel',tip:'Bett UK 2027은 1/20~22 ExCeL London에서 열려요. 종일 걷는 날이니 편한 운동화 필수. 점심은 자유식(현금 지급)이라 전시장 안 식당 가격을 미리 보세요.',items:[
-  ['08:00','기상 및 조식','hotel'],['10:00','Bett Show 관람','excel'],['12:00','중식 자유식 (현금 지급)','excel'],['13:30','Bett Show 관람 계속','excel'],['18:00','석식 · Yiban','yiban'],['20:00','호텔 도착 및 휴식','hotel']]},
- {d:'2027-01-21',n:5,label:'1/21(목)',where:'옥스퍼드 당일 → 런던',start:'hotel',oxford:1,extra:['sdoxf'],tip:'패딩턴에서 옥스퍼드까지 기차로 약 1시간. 옥스퍼드는 바람이 차니 목도리·장갑을 챙기세요. 저녁은 런던 숙소 근처로 돌아와서 먹어요.',items:[
-  ['08:00','기상 및 조식','hotel'],['10:00','옥스퍼드 대학교 · 조지은 교수 특강','oxu'],['11:00','옥스퍼드 로보틱스 박사생 간담회','ori'],['12:30','중식 · Pho','pho'],['14:00','크라이스트처치 칼리지 투어','cc'],['18:00','석식 · Burger & Lobster Oxford Circus','bnl'],['19:00','호텔 도착 및 휴식','hotel']]},
- {d:'2027-01-22',n:6,label:'1/22(금)',where:'런던 → 인천 (기내숙박)',start:'hotel',tip:'아침에 짐을 모두 싸서 나와요. 대영박물관은 무료 입장(특별전 유료). 점심 뒤 바로 공항으로 이동하니 기념품은 오전에 사세요.',items:[
-  ['08:00','기상 및 조식, 체크아웃','hotel'],['10:00','대영박물관 가이드 투어','bm'],['12:00','중식 · Majangdong','majang'],['14:30','히드로 공항 도착','lhr'],['15:40','히드로 출국 (기내숙박)',null]]},
- {d:'2027-01-23',n:7,label:'1/23(토)',where:'귀국',tip:'인천 도착 후 해산. 결과보고서용 메모는 방문노트 탭에서 한 번에 복사할 수 있어요.',items:[['15:10','인천공항 도착 및 해산',null,'서울']]}
+ {d:'2027-01-17',n:1,label:'1/17(일)',where:'인천 → 런던',start:'lhr',tip:'인천공항 T2 3층 출발층 A구역에 07:40까지 모여요. 여권과 ETA 승인 메일을 꼭 챙기세요. 도착하면 전용차량으로 이동해요. 시차 적응을 위해 현지 22~23시에 자는 걸 권해요.',items:[
+  ['07:40','인천공항 T2 3층 A구역 집결 · 명찰·책자 받기',null,'서울'],['10:40','KE907 인천 출발 (14시간 50분)',null,'서울'],['16:30','런던 히드로 T4 도착 · 입국심사','lhr'],['18:00','석식 (장소 추후 안내) · 호텔 이동',null],['20:00','호텔 체크인 및 휴식','hotel']]},
+ {d:'2027-01-18',n:2,label:'1/18(월)',where:'도심 → 뉴몰든 → 이리스',start:'hotel',tip:'이동이 가장 긴 날이에요. 학교 방문이 있으니 단정한 복장을 챙기세요. 학생 사진·영상 촬영은 금지예요. 빅벤·런던아이는 해가 진 뒤라 따뜻하게 입으세요.',items:[
+  ['07:30','기상 및 조식 · 09:00 로비 집합','hotel'],['10:00','Goodnotes 기관 방문','goodnotes'],['12:00','중식 · Jingogae (한식)','jgg'],['14:00','Peareswood Primary School 학교 방문','pw'],['17:00','빅벤 · 국회의사당','bigben'],['17:00~','런던아이 · 템스강 탐방','eye'],['18:30','석식 (장소 추후 안내)',null],['20:00','호텔 도착 및 휴식','hotel']]},
+ {d:'2027-01-19',n:3,label:'1/19(화)',where:'옥스퍼드 당일 → 런던',start:'hotel',oxford:1,tip:'전용차량으로 08:00에 출발해요. 오전에 시내를 걷고 오후에 특강을 들어요. 옥스퍼드는 바람이 차니 목도리·장갑을 챙기세요.',items:[
+  ['07:00','기상 및 조식 · 08:00 옥스퍼드로 출발','hotel'],['10:00','크라이스트처치 · 옥스퍼드 시내 워킹 투어','cc'],['12:00','중식 · Pho Oxford','pho'],['14:00','조지은 교수 특강','oxu'],['14:00~','옥스퍼드대 탐방 · 오치민 연구원 간담회','oh'],['17:00','런던으로 이동',null],['18:00','석식 · Zizzi The Strand','zizzi']]},
+ {d:'2027-01-20',n:4,label:'1/20(수)',where:'Bett UK · ExCeL London',start:'hotel',tip:'Bett UK 2027은 10:00~18:00에 열려요. 미리 등록한 배지를 출력해 가져가세요. 종일 걷는 날이니 편한 운동화 필수. 점심은 자유식(현금 지급)이에요.',items:[
+  ['07:30','기상 및 조식 · 08:30 ExCeL로 출발','hotel'],['10:00','Bett UK 2027 관람','excel'],['12:30','중식 자유식 (현금 지급) · 오후 전시·세미나 참관','excel'],['18:00','ExCeL 입구 집합','excel'],['18:30','석식 · Yi-Ban','yiban'],['20:00','호텔 도착 및 휴식','hotel']]},
+ {d:'2027-01-21',n:5,label:'1/21(목)',where:'우스터 파크 → 도심',start:'hotel',extra:['sdpic','sdoxf'],tip:'오전은 학교 방문이라 단정한 복장을 챙기세요. 학생 사진·영상 촬영은 금지예요. 저녁 식당은 숙소 바로 근처예요.',items:[
+  ['08:00','기상 및 조식 · 09:00 로비 집합','hotel'],['10:00','Cheam Common Junior Academy 학교 방문','cheam'],['13:00','중식 · JUMAK39 (한식)','jumak'],['15:00','대영박물관 가이드 투어','bm'],['18:00','석식 · The Albany','albany'],['19:00','호텔 도착 및 휴식','hotel']]},
+ {d:'2027-01-22',n:6,label:'1/22(금)',where:'런던 → 인천 (기내숙박)',start:'hotel',tip:'아침에 체크아웃하고 짐을 차에 실어요. 점심 뒤 14:00에 바로 공항으로 출발하니 기념품은 오전에 사세요. 보조배터리는 기내로만 가져갈 수 있어요.',items:[
+  ['08:00','기상 및 조식 · 09:00 체크아웃','hotel'],['10:00','트라팔가 광장 · 내셔널 갤러리 가이드 투어','ng'],['13:00','중식 · Majangdong','majang'],['14:00','히드로 T4로 출발',null],['15:30','히드로 T4 도착 · 단체 출국 수속','lhr'],['18:50','KE908 런던 출발 (12시간 35분)',null]]},
+ {d:'2027-01-23',n:7,label:'1/23(토)',where:'귀국',tip:'인천공항 T2 도착 뒤 짐을 찾고 해산해요. 결과보고서용 메모는 방문노트 탭에서 한 번에 복사할 수 있어요.',items:[['16:25','인천공항 T2 도착 · 수하물 찾은 뒤 해산',null,'서울']]}
 ];
 /* 그날 번호 매기기: 숙소는 H, 같은 장소가 이어지면 같은 번호 */
 function stops(day){
@@ -422,7 +416,7 @@ function stops(day){
 }
 
 /* ---------- 지도 (실제 좌표 약도) ---------- */
-const THAMES=[[51.461,-0.307],[51.480,-0.285],[51.487,-0.255],[51.488,-0.229],[51.473,-0.222],[51.468,-0.205],[51.473,-0.190],[51.481,-0.175],[51.484,-0.160],[51.485,-0.140],[51.488,-0.128],[51.495,-0.124],[51.503,-0.121],[51.509,-0.114],[51.509,-0.100],[51.508,-0.085],[51.506,-0.075],[51.505,-0.060],[51.501,-0.045],[51.490,-0.030],[51.485,-0.015],[51.495,-0.005],[51.505,0.003],[51.502,0.020],[51.500,0.040],[51.497,0.060],[51.500,0.080]];
+const THAMES=[[51.461,-0.307],[51.480,-0.285],[51.487,-0.255],[51.488,-0.229],[51.473,-0.222],[51.468,-0.205],[51.473,-0.190],[51.481,-0.175],[51.484,-0.160],[51.485,-0.140],[51.488,-0.128],[51.495,-0.124],[51.503,-0.121],[51.509,-0.114],[51.509,-0.100],[51.508,-0.085],[51.506,-0.075],[51.505,-0.060],[51.501,-0.045],[51.490,-0.030],[51.485,-0.015],[51.495,-0.005],[51.505,0.003],[51.502,0.020],[51.500,0.040],[51.497,0.060],[51.500,0.080],[51.506,0.100],[51.512,0.120],[51.500,0.155],[51.484,0.185]];
 const ISIS=[[51.775,-1.282],[51.765,-1.276],[51.756,-1.270],[51.749,-1.263],[51.745,-1.255],[51.741,-1.249],[51.733,-1.244]];
 const PARKS=[{n:'리젠트 파크',c:[51.5313,-0.1570],r:[0.0065,0.011]},{n:'하이드 파크',c:[51.5073,-0.1657],r:[0.0045,0.012]},{n:'그리니치 파크',c:[51.4769,-0.0005],r:[0.003,0.006]},{n:'올림픽 공원',c:[51.5430,-0.0140],r:[0.004,0.006]}];
 const AREAS=[['웨스트민스터',51.497,-0.135],['소호',51.5135,-0.1355],['시티',51.5155,-0.092],['카나리워프',51.5045,-0.0190],['뉴몰든',51.4005,-0.2570],['스트랫퍼드',51.5465,0.0060],['블룸스버리',51.5235,-0.1235]];
@@ -487,7 +481,7 @@ function dayMap(day){
  let pts=list.map(s=>({ll:P[s.id].ll,lab:P[s.id].ko.split(' (')[0].split(' · ')[0],n:s.n,dash:P[s.id].approx,id:s.id}));
  let note='';
  if(day.oxford){const lon=pts.filter(p=>p.ll[1]>-0.6);pts=pts.filter(p=>p.ll[1]<-0.6);
-  note=`<p class="note" style="margin:6px 12px 8px">이 지도는 옥스퍼드 시내예요. ${lon.map(p=>p.n+'번 '+p.lab).join(', ')}은 런던 숙소 근처예요. 런던 ↔ 옥스퍼드는 약 90km, 기차로 1시간 안팎.</p>`}
+  note=`<p class="note" style="margin:6px 12px 8px">이 지도는 옥스퍼드 시내예요. ${lon.map(p=>p.n+'번 '+p.lab).join(', ')}은 런던 시내예요. 런던 ↔ 옥스퍼드는 약 90km이고 전용차량으로 이동해요.</p>`}
  else{if(showH)pts.push({ll:P.hotel.ll,lab:'숙소',n:'H',h:1});(day.extra||[]).forEach(id=>pts.push({ll:P[id].ll,lab:'스포츠다이렉트',n:'S',col:'#0f8a5f',id}))}
  const seq=[];if(!day.oxford){if(day.start==='hotel')seq.push(P.hotel.ll);list.forEach(s=>seq.push(P[s.id].ll));if(day.items[day.items.length-1][2]==='hotel')seq.push(P.hotel.ll)}else pts.forEach(p=>seq.push(p.ll));
  /* 구글 지도 동선 링크 */
@@ -514,9 +508,9 @@ const WK={Sun:'일',Mon:'월',Tue:'화',Wed:'수',Thu:'목',Fri:'금',Sat:'토'}
 const ymd=p=>`${p.year}-${p.month}-${p.day}`;
 const dayDiff=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/864e5);
 
-let done=store.get('done',{});
+let done=store.get('done2',{});
 const key=(d,i)=>d+'#'+i;
-const VISIT_KEYS=new Set(['2027-01-18#1','2027-01-18#3','2027-01-18#4','2027-01-19#1','2027-01-19#3','2027-01-20#1','2027-01-21#1','2027-01-21#2','2027-01-21#4','2027-01-22#1']);
+const VISIT_AT={'2027-01-18#1':'goodnotes','2027-01-18#3':'pw','2027-01-19#1':'cc','2027-01-19#3':'oxu','2027-01-19#4':'oh','2027-01-20#1':'bett','2027-01-21#1':'cheam','2027-01-21#3':'bm','2027-01-22#1':'ng'};
 
 function itemHTML(day,it,i,state,num){
  const [t,what,pid,tz]=it;const k=key(day.d,i);const p=pid&&P[pid];
@@ -526,7 +520,7 @@ function itemHTML(day,it,i,state,num){
   <input type="checkbox" class="ck" data-k="${k}" ${done[k]?'checked':''} aria-label="${esc(what)} 완료">
   <div class="t">${t}${tz?`<small>${tz}</small>`:''}</div>
   <div class="body"><div class="what">${nb?`<span class="num ${nb==='H'?'h':''}" style="${nb==='H'?'':'background:'+col}">${nb}</span>`:''}<span>${esc(what)}${state===i?'<span class="tag">지금</span>':''}</span></div>
-  ${p&&pid!=='hotel'?`<div class="links"><a class="pill" href="#places" data-place="${pid}">장소 안내</a><a class="pill blue" href="${gmap(p.q)}" target="_blank" rel="noopener">지도</a>${VISIT_KEYS.has(k)?`<a class="pill red" href="#visits" data-open="${k}">방문 노트</a>`:''}</div>`:''}
+  ${p&&pid!=='hotel'?`<div class="links"><a class="pill" href="#places" data-place="${pid}">장소 안내</a><a class="pill blue" href="${gmap(p.q)}" target="_blank" rel="noopener">지도</a>${VISIT_AT[k]?`<a class="pill red" href="#visits" data-open="${VISIT_AT[k]}">방문 노트</a>`:''}</div>`:''}
   </div></div></li>`;
 }
 function dayHTML(day,state){
@@ -535,7 +529,7 @@ function dayHTML(day,state){
  ${dayMap(day)}<div class="tip">${esc(day.tip)}</div>
  <ol class="tl">${day.items.map((it,i)=>itemHTML(day,it,i,state,num)).join('')}</ol>`;
 }
-function nowIndex(day,hm){let idx=-1;day.items.forEach((it,i)=>{if(!it[3]&&it[0]<=hm)idx=i});return idx}
+function nowIndex(day,hm){const s=parts('Asia/Seoul',new Date()),kr=ymd(s)+' '+s.hour+':'+s.minute;let idx=-1;day.items.forEach((it,i)=>{if(it[0].endsWith('~'))return;if(it[3]?day.d+' '+it[0]<=kr:it[0]<=hm)idx=i});return idx}
 
 let selDay=null;
 function renderPlan(){
@@ -553,7 +547,7 @@ function renderToday(){
  const day=DAYS.find(d=>d.d===tL);
  if(tS<first){
   const n=dayDiff(first,tS);
-  $('stBig').textContent='D-'+n;$('stTxt').textContent='출국까지 '+n+'일. 1월 17일(일) 09:40 인천 출발이에요.';
+  $('stBig').textContent='D-'+n;$('stTxt').textContent='출국까지 '+n+'일. 1월 17일(일) 07:40 인천공항 T2 3층 A구역 집결, 10:40 출발이에요.';
   $('todayTitle').textContent='출국 전에 챙길 것';$('todayNote').textContent='남은 일과 준비물부터 확인하세요. 연수가 시작되면 이 화면에 그날 일정과 동선 지도가 떠요.';
   const pre=PRE.filter(p=>!packDone[p.id]);
   $('todayBox').innerHTML=`<div class="card">${pre.length?pre.map(preRow).join(''):'<p style="margin:0">출국 전 할 일을 모두 끝냈어요.</p>'}</div>
@@ -562,15 +556,15 @@ function renderToday(){
   $('stBig').textContent=day.n+'일차';$('stTxt').textContent=`${day.label} · ${day.where}`;
   const i=nowIndex(day,hm);const next=day.items[i+1];
   $('todayTitle').textContent='오늘 일정';
-  $('todayNote').textContent=next?`다음: ${next[0]} ${next[1]}`:'오늘 일정이 끝났어요. 방문노트에 오늘 느낀 점을 한 줄 남겨 보세요.';
+  $('todayNote').textContent=next?`다음: ${next[3]?'한국시간 ':''}${next[0]} ${next[1]}`:'오늘 일정이 끝났어요. 방문노트에 오늘 느낀 점을 한 줄 남겨 보세요.';
   $('todayBox').innerHTML=dayHTML(day,i);
  }else if(tL>last){
   $('stBig').textContent='완료';$('stTxt').textContent='연수 일정이 끝났어요. 방문노트에서 메모를 모아 결과보고서에 쓰세요.';
   $('todayTitle').textContent='연수 정리';$('todayNote').textContent='';
   $('todayBox').innerHTML=`<div class="card">메모 ${noteCount()}개가 저장되어 있어요. <a href="#visits">방문노트로 가기</a></div>`;
  }else{
-  $('stBig').textContent='출국일';$('stTxt').textContent='오늘 09:40 인천 출발, 런던 시간 15:35 히드로 도착이에요.';
-  $('todayTitle').textContent='오늘 일정';$('todayNote').textContent='';$('todayBox').innerHTML=dayHTML(DAYS[0],-2);
+  $('stBig').textContent='출국일';$('stTxt').textContent='오늘 07:40 인천공항 T2 3층 A구역 집결, 10:40 출발이에요.';
+  $('todayTitle').textContent='오늘 일정';$('todayNote').textContent='';$('todayBox').innerHTML=dayHTML(DAYS[0],nowIndex(DAYS[0],''));
  }
 }
 /* 런던 일출·일몰: 연수 기간은 sunrise-sunset.net 표(2026.12 확인), 그 밖의 날은 계산값(±2분) */
@@ -614,20 +608,27 @@ function openPlace(id){plFilter='all';renderPlaces();setTimeout(()=>{const el=$(
 
 /* ---------- 방문 노트 ---------- */
 const VISITS=[
- {k:'2027-01-18#1',name:'Cheam Common Junior Academy',when:'1/18(월) 09:30 · 초등(Junior) 학교',see:['교실에서 기기(태블릿·노트북)를 언제, 누가, 어떻게 쓰는지','디지털 도구 없이 하는 활동과의 균형','학생 결과물 게시·공유 방식(벽면, 플랫폼)'],ask:['수업에서 AI를 학생이 직접 쓰게 하나요, 교사만 쓰나요?','디지털 기기 사용 규칙은 학교 전체로 정하나요, 교사별로 정하나요?','학부모에게 디지털·AI 사용을 어떻게 안내하나요?']},
- {k:'2027-01-18#3',name:'Goodnotes',when:'1/18(월) 13:30 · 필기 앱 기업',see:['교육용 기능이 실제 수업 장면을 어떻게 반영했는지','AI 기능(필기 인식, 요약 등)의 교실 활용 예','학생 개인정보·데이터 처리 방식'],ask:['학교 현장 교사의 의견을 제품에 어떻게 반영하나요?','학생 필기 데이터로 학습 과정을 보여 주는 기능이 있나요?','교사가 피드백을 손글씨로 남기는 흐름을 어떻게 설계했나요?']},
- {k:'2027-01-18#4',name:'내셔널 갤러리',when:'1/18(월) 15:00 · 가이드 투어',see:['학생 대상 교육 프로그램·활동지 형태','디지털 안내(앱·QR)와 작품 감상의 연결','과학과 연결할 작품(빛·색·원근)'],ask:['학교 단체를 위한 디지털 자료가 있나요?','학생이 질문을 만들며 감상하는 프로그램이 있나요?']},
- {k:'2027-01-19#1',name:'School 21',when:'1/19(화) 09:30 · 말하기(oracy)·프로젝트 중심 학교',see:['말하기(oracy) 수업 구조와 토론 규칙','프로젝트 결과 발표·전시 방식','평가 기준(루브릭)을 학생과 공유하는 방식'],ask:['학생 질문과 토론을 평가에 어떻게 반영하나요?','AI가 말하기·쓰기 수업에 들어오면서 바뀐 점이 있나요?','교사 협업(공동 설계) 시간은 어떻게 확보하나요?']},
- {k:'2027-01-19#3',name:'UCL AI 교육 특강 (Martin Oliver 교수)',when:'1/19(화) 14:00 · UCL Institute of Education',see:['영국 학교·대학의 AI 활용 정책 흐름','AI와 평가 신뢰성(표절·공정성) 논의','교사 역량 개발 방향'],ask:['AI 피드백을 받은 학생 글쓰기의 성장을 어떻게 확인할 수 있을까요?','서술·논술형 평가에서 AI를 쓸 때 교사가 꼭 지켜야 할 원칙은?','교사 연수에서 가장 효과적이었던 방식은?']},
- {k:'2027-01-20#1',name:'Bett UK 2027',when:'1/20(수) 10:00 · ExCeL London',see:['AI 평가·피드백 도구 부스','과학 실험·시뮬레이션 도구','학교 업무 자동화(행정) 도구','무료·교사용 체험판 여부'],ask:['한국어 지원이나 한국 학교 도입 사례가 있나요?','학생 데이터는 어디에 저장되나요?','교사 한 명이 바로 써 볼 수 있는 무료 버전이 있나요?']},
- {k:'2027-01-21#1',name:'옥스퍼드 조지은 교수 특강',when:'1/21(목) 10:00 · 옥스퍼드 대학교',see:['언어·AI 연구가 교육에 주는 시사점','영국 대학이 보는 학생 역량'],ask:['AI 시대에 학생에게 꼭 길러 주어야 할 언어 능력은?','한국 교실에서 바로 해 볼 수 있는 작은 실천은?']},
- {k:'2027-01-21#2',name:'옥스퍼드 로보틱스 박사생 간담회',when:'1/21(목) 11:00',see:['연구 주제와 일상 기술의 연결','연구자가 된 계기·중등 시절 경험'],ask:['중학생에게 로봇·AI를 처음 소개한다면 어떤 활동이 좋을까요?','과학 수업에서 키워야 할 탐구 습관은?']},
- {k:'2027-01-21#4',name:'크라이스트처치 칼리지',when:'1/21(목) 14:00 · 투어',see:['튜토리얼(소수 토론) 교육 전통','역사 속 과학자·학자 흔적'],ask:['튜토리얼 수업은 실제로 어떻게 진행되나요?']},
- {k:'2027-01-22#1',name:'대영박물관',when:'1/22(금) 10:00 · 가이드 투어',see:['로제타석 등 기록·해독의 역사','학교 단체용 학습 자료·디지털 안내'],ask:['학생용 온라인 자료가 있나요?']}
+ {k:'goodnotes',name:'Goodnotes',when:'1/18(월) 10:00 · 필기 앱 기업',see:['교육용 기능이 실제 수업 장면을 어떻게 반영했는지','AI 기능(필기 인식, 요약 등)의 교실 활용 예','학생 개인정보·데이터 처리 방식'],ask:['학교 현장 교사의 의견을 제품에 어떻게 반영하나요?','학생 필기 데이터로 학습 과정을 보여 주는 기능이 있나요?','교사가 피드백을 손글씨로 남기는 흐름을 어떻게 설계했나요?']},
+ {k:'pw',name:'Peareswood Primary School',when:'1/18(월) 14:00 · 초등학교',see:['개인 아이패드를 활용한 디지털 수업 모습','기기 지급·관리 방식','트러스트의 교사 연수·지원 체계'],ask:['학생 아이패드는 어떻게 지급·관리하고, 수업 외 사용 규칙은 어떻게 되나요?','디지털 수업에서 교사의 역할(설계·피드백·평가)은 어떻게 달라졌나요?','애플 우수학교 인증을 위해 어떤 교사 연수가 있었나요?']},
+ {k:'cc',name:'크라이스트처치 칼리지',when:'1/19(화) 10:00 · 시내 워킹 투어',see:['튜토리얼(소수 토론) 교육 전통','역사 속 과학자·학자 흔적'],ask:['튜토리얼 수업은 실제로 어떻게 진행되나요?']},
+ {k:'oxu',name:'옥스퍼드 조지은 교수 특강',when:'1/19(화) 14:00 · 강의 1시간 + 질의응답 30분',see:['언어·AI 연구가 교육에 주는 시사점','영국 대학이 보는 학생 역량'],ask:['AI 시대에 학생에게 꼭 길러 주어야 할 언어 능력은?','한국 교실에서 바로 해 볼 수 있는 작은 실천은?']},
+ {k:'oh',name:'오치민 연구원 간담회',when:'1/19(화) 14:00~ · 옥스퍼드대 탐방',see:['AI 바둑 교육 사례에서 학생의 사고 과정과 교사 역할의 변화','옥스퍼드 연구 환경과 유학생활'],ask:['AI 바둑 교육에서 학생의 사고 과정과 성장은 어떻게 평가하나요?','옥스퍼드 유학생활은 한국과 어떤 점이 가장 다른가요?']},
+ {k:'bett',name:'Bett UK 2027',when:'1/20(수) 10:00 · ExCeL London',see:['AI 평가·피드백 도구 부스','과학 실험·시뮬레이션 도구','학교 업무 자동화(행정) 도구','무료·교사용 체험판 여부'],ask:['한국어 지원이나 한국 학교 도입 사례가 있나요?','학생 데이터는 어디에 저장되나요?','교사 한 명이 바로 써 볼 수 있는 무료 버전이 있나요?']},
+ {k:'cheam',name:'Cheam Common Junior Academy',when:'1/21(목) 10:00 · 초등(Junior) 학교',see:['교실에서 기기(태블릿·노트북)를 언제, 누가, 어떻게 쓰는지','디지털 도구 없이 하는 활동과의 균형','학생 결과물 게시·공유 방식(벽면, 플랫폼)'],ask:['수업에서 AI를 학생이 직접 쓰게 하나요, 교사만 쓰나요?','디지털 기기 사용 규칙은 학교 전체로 정하나요, 교사별로 정하나요?','학부모에게 디지털·AI 사용을 어떻게 안내하나요?']},
+ {k:'bm',name:'대영박물관',when:'1/21(목) 15:00 · 가이드 투어',see:['로제타석 등 기록·해독의 역사','학교 단체용 학습 자료·디지털 안내'],ask:['학생용 온라인 자료가 있나요?']},
+ {k:'ng',name:'내셔널 갤러리',when:'1/22(금) 10:00 · 가이드 투어',see:['학생 대상 교육 프로그램·활동지 형태','디지털 안내(앱·QR)와 작품 감상의 연결','과학과 연결할 작품(빛·색·원근)'],ask:['학교 단체를 위한 디지털 자료가 있나요?','학생이 질문을 만들며 감상하는 프로그램이 있나요?']}
 ];
-let notes=store.get('notes',{});
+/* 예전 일정(날짜 번호)으로 저장된 메모를 장소별로 한 번만 옮김. 원래 값(notes)은 지우지 않음 */
+let notes=store.get('notes2',null);
+if(!notes){
+ const old=store.get('notes',{}),TO={'2027-01-18#1':'cheam','2027-01-18#3':'goodnotes','2027-01-18#4':'ng','2027-01-20#1':'bett','2027-01-21#1':'oxu','2027-01-21#4':'cc','2027-01-22#1':'bm'},GONE={'2027-01-19#1':'School 21','2027-01-19#3':'UCL 특강','2027-01-21#2':'로보틱스 간담회'};
+ notes={};Object.keys(TO).forEach(k=>{if(old[k])notes[TO[k]]=old[k]});
+ const rest=[old.free||''];Object.keys(GONE).forEach(k=>{if((old[k]||'').trim())rest.push('[이전 일정 · '+GONE[k]+'] '+old[k])});
+ const f=rest.filter(Boolean).join('\n');if(f)notes.free=f;
+ store.set('notes2',notes);
+}
 function renderVisits(){
- $('visitBox').innerHTML=VISITS.map(v=>`<details class="card visit" id="vn-${v.k.replace('#','-')}">
+ $('visitBox').innerHTML=VISITS.map(v=>`<details class="card visit" id="vn-${v.k}">
   <summary><div><div class="when">${esc(v.when)}</div><h3 style="margin:2px 0 0">${esc(v.name)}</h3></div></summary>
   <h4>볼 것</h4><ul>${v.see.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
   <h4>물어볼 것</h4><ul>${v.ask.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
@@ -646,16 +647,16 @@ function allNotes(){
 
 /* ---------- 준비물 ---------- */
 const PRE=[
- {id:'pre1',t:'공무국외출장 사전 보고·복무 절차',s:'12/24(목)까지 · 소속 학교장'},
- {id:'pre2',t:'사전 연수 참석',s:'12/29(화) 14:00~17:00 · 경기도교육청 조원청사 본관 4층'},
- {id:'pre3',t:'영국 ETA(전자여행허가) 확인',s:'한국 여권은 ETA 필요 · 비용 £20 · 단체 신청 여부를 담당자에게 확인 · 신청은 GOV.UK 공식 앱·사이트에서만(대행 사이트 수수료 주의)'},
- {id:'pre4',t:'로밍 또는 eSIM 준비',s:'출국 전 설치·개통 테스트'},
+ {id:'pre6',t:'ETA·유심 신청 구글폼 내기',s:'12/31(목)까지 · 단톡방 링크 · 여권 사본과 얼굴 사진은 따로 제출'},
+ {id:'pre7',t:'Bett UK 교육자 무료 티켓 등록',s:'각자 등록 · 1/4(월) 전에 해야 Connect@Bett·TableTalks·Tech User Labs 참여 가능 · uk.bettshow.com/visitor-registration · 배지 출력해 지참'},
+ {id:'pre3',t:'영국 ETA 승인 메일 확인',s:'16자리 참조번호 지참 · 비용 £20 · 직접 신청하면 GOV.UK 공식 앱·사이트에서만'},
+ {id:'pre4',t:'유심 또는 eSIM 받기',s:'여행사 제공 · eSIM은 내 휴대폰이 지원하는지 먼저 확인'},
  {id:'pre5',t:'해외결제 카드 설정',s:'해외결제 허용, 컨택리스 되는지 확인, 원화결제(DCC) 차단'}
 ];
 const PACK=[
- ['필수 서류',[['여권','남은 기간 넉넉한지 확인 · ETA 신청한 여권과 같은 여권'],['항공권 e-티켓','1/17 09:40 인천 → 15:35 히드로 / 1/22 15:40 히드로 → 1/23 15:10 인천'],['여행자보험 증서·긴급번호',''],['여권 사본·일정표 사진','휴대폰과 클라우드에 따로 저장'],['명함','학교·기관 방문 인사용']]],
- ['전자기기',[['영국용 G타입 어댑터','영국은 각진 3핀, 230V'],['보조배터리','기내 반입만 가능(위탁 수하물 불가) · 단자 보호'],['충전 케이블·충전기','110~240V 겸용인지 확인'],['태블릿·펜','특강 필기용']]],
- ['옷·방한',[['방수·방풍 겉옷','1월 런던 낮 8℃ 안팎, 비·바람'],['목도리·장갑·비니','옥스퍼드 당일치기에 특히'],['접이식 우산',''],['편한 운동화','Bett·박물관·옥스퍼드 종일 도보'],['학교 방문용 단정한 옷','1/18, 1/19 학교 방문'],['내복·여분 양말','']]],
+ ['필수 서류',[['여권','서명란에 서명 · 남은 기간 확인 · ETA 신청한 여권과 같은 여권'],['항공권 e-티켓','KE907 1/17 10:40 인천 T2 → 16:30 히드로 T4 / KE908 1/22 18:50 히드로 T4 → 1/23 16:25 인천 T2'],['여행자보험 증서·긴급번호',''],['여권 사본·일정표 사진','휴대폰과 클라우드에 따로 저장'],['명함','학교·기관 방문 인사용']]],
+ ['전자기기',[['영국용 G타입 어댑터','여행사 제공 · 영국은 각진 3핀, 230V'],['보조배터리','기내 반입만 가능(위탁 수하물 불가) · 단자 보호'],['충전 케이블·충전기','110~240V 겸용인지 확인'],['태블릿·펜','특강 필기용'],['이어폰','가이드 투어 수신기에 꽂아 써요']]],
+ ['옷·방한',[['방수·방풍 겉옷','1월 런던 낮 8℃ 안팎, 비·바람'],['목도리·장갑·비니','옥스퍼드 당일치기에 특히'],['접이식 우산',''],['편한 운동화','Bett·박물관·옥스퍼드 종일 도보'],['학교 방문용 단정한 옷','1/18, 1/21 학교 방문'],['내복·여분 양말','']]],
  ['연수',[['질문 메모','방문노트 탭에 미리 정리됨'],['작은 기념품','학교 방문용, 가볍게'],['에코백','Bett 자료·브로슈어 담기']]],
  ['생활',[['소액 현금(£)','1/20 점심 자유식 등'],['상비약','감기약·진통제·소화제'],['립밤·핸드크림','난방과 바람으로 건조'],['물병','런던 수돗물은 마셔도 돼요'],['앞으로 메는 작은 가방','지하철·번화가 소매치기 주의']]]
 ];
@@ -683,8 +684,8 @@ const CALLS=[
  ['+82 2 3210 0404','외교부 영사콜센터 (서울)','24시간 · 해외 사건·사고 접수','+82232100404']
 ];
 const PHR={
- '입국':[['I\'m here for a teacher training programme.','교사 연수로 왔어요.'],['I\'ll stay for six nights.','6박 머물러요.'],['I\'m staying at the Holiday Inn Regent\'s Park.','홀리데이인 리젠트파크에 묵어요.'],['We\'re travelling as a group.','단체로 왔어요.']],
- '학교방문':[['I\'m a teacher from Korea.','한국에서 온 교사예요.'],['How do students use AI in your lessons?','수업에서 학생들이 AI를 어떻게 쓰나요?'],['How do you give feedback on students\' writing?','학생 글에 피드백을 어떻게 주나요?'],['May I take a photo of this?','이거 사진 찍어도 될까요?'],['That\'s a great idea. Thank you for sharing.','좋은 아이디어네요. 공유해 주셔서 감사해요.']],
+ '입국':[['I\'m here for a teacher training programme.','교사 연수로 왔어요.'],['I\'ll stay for five nights.','5박 머물러요.'],['I\'m staying at the Holiday Inn Regent\'s Park.','홀리데이인 리젠트파크에 묵어요.'],['We\'re travelling as a group.','단체로 왔어요.']],
+ '학교방문':[['I\'m a teacher from Korea.','한국에서 온 교사예요.'],['How do students use AI in your lessons?','수업에서 학생들이 AI를 어떻게 쓰나요?'],['How do you give feedback on students\' writing?','학생 글에 피드백을 어떻게 주나요?'],['May I take a photo of this?','이거 사진 찍어도 될까요? (학생은 촬영 금지)'],['That\'s a great idea. Thank you for sharing.','좋은 아이디어네요. 공유해 주셔서 감사해요.']],
  'Bett':[['Is there a free version for teachers?','교사용 무료 버전이 있나요?'],['Does it support Korean?','한국어를 지원하나요?'],['Where is student data stored?','학생 데이터는 어디에 저장되나요?'],['Could I have a brochure?','안내 자료 받을 수 있을까요?']],
  '교통':[['Does this train go to Paddington?','이 열차 패딩턴 가나요?'],['Which platform for Oxford?','옥스퍼드 가는 승강장이 어디예요?'],['How many stops is it?','몇 정거장이에요?'],['Please take me to this address.','이 주소로 가 주세요. (택시)']],
  '식당':[['Just tap water, please.','수돗물 주세요. (무료)'],['Could I have the bill, please?','계산서 주세요.'],['Is service included?','봉사료 포함인가요?'],['Can I pay by card?','카드 돼요?']],
@@ -724,12 +725,12 @@ function route(){
 /* ---------- 이벤트 ---------- */
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.dataset.k){done[t.dataset.k]=t.checked;store.set('done',done);t.closest('li')?.classList.toggle('done',t.checked)}
+ if(t.dataset.k){done[t.dataset.k]=t.checked;store.set('done2',done);t.closest('li')?.classList.toggle('done',t.checked)}
  if(t.dataset.p){packDone[t.dataset.p]=t.checked;store.set('pack',packDone);renderPack()}
 });
 document.addEventListener('input',e=>{
  const t=e.target;
- if(t.dataset.n){notes[t.dataset.n]=t.value;store.set('notes',notes);const s=document.querySelector(`[data-s="${t.dataset.n}"]`);if(s)s.textContent='저장됨';$('noteCount').textContent='메모 '+noteCount()+'개 저장됨'}
+ if(t.dataset.n){notes[t.dataset.n]=t.value;store.set('notes2',notes);const s=document.querySelector(`[data-s="${t.dataset.n}"]`);if(s)s.textContent='저장됨';$('noteCount').textContent='메모 '+noteCount()+'개 저장됨'}
  const r=+$('rate').value||0;
  if(t.id==='gbp'){$('krw').value=t.value===''?'':Math.round(+t.value*r)}
  if(t.id==='krw'){$('gbp').value=t.value===''||!r?'':(+t.value/r).toFixed(2)}
@@ -742,7 +743,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.place){if(location.hash==='#places'){e.preventDefault();openPlace(b.dataset.place)}else pendingPlace=b.dataset.place}
  if(b.dataset.ph){phrSel=b.dataset.ph;store.set('phr',phrSel);renderHelp()}
  if(b.dataset.say){try{const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(err){toast('이 기기에서는 소리 듣기가 안 돼요')}}
- if(b.dataset.open){setTimeout(()=>{const el=$('vn-'+b.dataset.open.replace('#','-'));if(el){el.open=true;el.scrollIntoView({block:'start'})}},60)}
+ if(b.dataset.open){setTimeout(()=>{const el=$('vn-'+b.dataset.open);if(el){el.open=true;el.scrollIntoView({block:'start'})}},60)}
  if(b.dataset.del){custom=custom.filter(c=>c!==b.dataset.del);store.set('custom',custom);e.preventDefault();renderPack()}
  if(b.id==='addBtn'){const v=$('addTxt').value.trim();if(v&&!custom.includes(v)){custom.push(v);store.set('custom',custom);$('addTxt').value='';renderPack();toast('추가했어요')}}
  if(b.id==='copyNotes'){if(!noteCount()){toast('아직 메모가 없어요');return}navigator.clipboard.writeText(allNotes()).then(()=>toast('메모를 복사했어요')).catch(()=>toast('복사가 막혔어요. 메모를 길게 눌러 복사하세요'))}
